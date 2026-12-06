@@ -25,7 +25,7 @@ O cadastro gera um código de dez caracteres hexadecimais a partir de SHA-256. S
 
 Para localizar o bucket, a estrutura percorre a chave e calcula `acumulador = acumulador * 31 + ord(caractere)`, começando em zero. O índice é o resto da divisão desse acumulador pela capacidade. Cada bucket aponta para o primeiro nó de uma lista simplesmente encadeada. A busca percorre essa cadeia, e a remoção ajusta a referência para o nó seguinte.
 
-A tabela começa com oito buckets. Quando o fator de carga (registros divididos pela capacidade) ultrapassa 0,75, a capacidade dobra e os nós são redistribuídos. Por exemplo, inserir o sétimo registro em uma tabela de oito buckets amplia a capacidade para dezesseis. [Detalhes da estrutura e exemplo de colisão](docs/estrutura-hashmap.md)
+A tabela tem oito buckets fixos. O fator de carga indica a média de registros por bucket. Com dezesseis registros, por exemplo, o fator de carga é 2. [Detalhes da estrutura e exemplo de colisão](docs/estrutura-hashmap.md)
 
 ## Organização do projeto
 
@@ -64,7 +64,7 @@ Uma URL inválida recebe HTTP 400. A busca por um código ausente recebe HTTP 40
 ## Requisitos não funcionais
 
 1. **RNF01 — Portabilidade.** O backend usa a biblioteca padrão do Python e o frontend usa HTML, CSS e JavaScript.
-2. **RNF02 — Desempenho.** Para códigos de comprimento fixo, a busca na HashMap tem custo médio O(1) e pior caso O(n). O relatório completo custa O(b + n), sendo b o número de buckets e n o número de registros.
+2. **RNF02 — Desempenho.** Para códigos de comprimento fixo, a busca custa em média O(1 + n/8) com distribuição uniforme. O custo é aproximadamente constante enquanto as cadeias são curtas e chega a O(n) no pior caso. O relatório completo custa O(b + n), sendo b o número de buckets e n o número de registros.
 3. **RNF03 — Interação.** Os formulários enviam requisições assíncronas, sinalizam o clique e bloqueiam envios duplicados enquanto aguardam a resposta.
 4. **RNF04 — Usabilidade.** O layout se adapta a telas estreitas e apresenta mensagens em uma região de status acessível.
 5. **RNF05 — Validação.** O servidor valida as URLs recebidas e comunica erros de entrada e registros ausentes.
