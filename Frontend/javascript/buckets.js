@@ -36,11 +36,61 @@ function criarResumo(dados) {
   return grade;
 }
 
+async function copiarLinkCurto(chave, botao) {
+  const linkCurto = new URL(`/r/${encodeURIComponent(chave)}`, window.location.origin).href;
+  try {
+    await navigator.clipboard.writeText(linkCurto);
+    const textoOriginal = botao.dataset.textoOriginal || botao.textContent;
+    botao.dataset.textoOriginal = textoOriginal;
+    botao.textContent = "Copiado!";
+    clearTimeout(Number(botao.dataset.timerId));
+    botao.dataset.timerId = String(
+      setTimeout(() => {
+        botao.textContent = textoOriginal;
+      }, 1800),
+    );
+  } catch {
+    botao.textContent = "Falha ao copiar";
+  }
+}
+
+function abrirEdicao(chave) {
+  const inputChave = document.getElementById("chave");
+  const formBusca = document.getElementById("busca");
+  if (!inputChave || !formBusca) return;
+
+  inputChave.value = chave;
+  if (typeof formBusca.requestSubmit === "function") {
+    formBusca.requestSubmit();
+  } else {
+    formBusca.dispatchEvent(new Event("submit", { cancelable: true }));
+  }
+
+  const secaoRegistro = document.getElementById("registro");
+  if (secaoRegistro) {
+    secaoRegistro.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+}
+
 function criarNo(no) {
   const item = criarElemento("li", "no-bucket");
   const chave = criarElemento("code", "no-chave", no.chave);
   const valor = criarElemento("span", "no-valor", no.valor);
-  item.append(chave, valor);
+
+  const acoes = criarElemento("div", "no-acoes");
+
+  const botaoEditar = criarElemento("button", "no-acao no-editar", "Editar");
+  botaoEditar.type = "button";
+  botaoEditar.setAttribute("aria-label", `Editar link ${no.chave}`);
+  botaoEditar.addEventListener("click", () => abrirEdicao(no.chave));
+
+  const botaoCopiar = criarElemento("button", "no-acao no-copiar", "Copiar link");
+  botaoCopiar.type = "button";
+  botaoCopiar.setAttribute("aria-label", `Copiar link curto de ${no.chave}`);
+  botaoCopiar.addEventListener("click", () => copiarLinkCurto(no.chave, botaoCopiar));
+
+  acoes.append(botaoEditar, botaoCopiar);
+  item.append(chave, valor, acoes);
   return item;
 }
 

@@ -153,6 +153,36 @@
   overflow-wrap: anywhere;
 }
 
+#painel-buckets .no-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+}
+
+#painel-buckets .no-acao {
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.32rem 0.6rem;
+  margin: 0;
+  border: 1px solid #b9c6b8;
+  border-radius: 0.4rem;
+  cursor: pointer;
+  background: #e7efe1;
+  color: #213f33;
+}
+
+#painel-buckets .no-acao.no-editar {
+  background: #184e40;
+  border-color: #184e40;
+  color: #ffffff;
+}
+
+#painel-buckets .no-acao:active {
+  transform: translateY(1px);
+}
+
 #painel-buckets .cadeia-seta {
   font-weight: 700;
   color: #184e40;
