@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atalho · Encurtador de links</title>
+<link rel="stylesheet" href="/css/links.css">
+<link rel="stylesheet" href="/css/buckets.css">
+<main>
+  <header><span aria-hidden="true">↗</span> Atalho</header>
+  <h1>Encurtador de links</h1>
+  <div class="grade">
+    <form id="novo">
+      <h2>Criar link curto</h2>
+      <label for="url">URL de destino</label>
+      <input id="url" type="url" placeholder="https://exemplo.com/pagina" required>
+      <div class="acoes"><button>Gerar link</button><button type="reset" class="sec">Limpar campo</button></div>
+    </form>
+    <form id="busca">
+      <h2>Encontrar link</h2>
+      <label for="chave">Código do link</label>
+      <input id="chave" required placeholder="Digite o código">
+      <button>Buscar</button>
+    </form>
+  </div>
+  <section id="registro" hidden>
+    <h2>Link selecionado</h2>
+    <a id="curto" target="_blank" rel="noopener"></a>
+    <div class="acoes"><button id="copiarCodigo" class="sec">Copiar código</button><button id="copiarLink" class="sec">Copiar link</button></div>
+    <form id="edicao">
+      <label for="destino">Editar URL de destino</label>
+      <input id="destino" type="url" required>
+      <div class="acoes"><button>Salvar alteração</button><button type="button" id="excluir" class="perigo">Excluir registro</button></div>
+    </form>
+  </section>
+  <section id="painel-buckets" aria-label="Ocupação dos buckets"></section>
+  <p id="aviso" role="status" aria-live="polite"></p>
+</main>
+<script type="module" src="/javascript/links.js"></script>
+<script type="module" src="/javascript/buckets.js"></script>
+</html>
