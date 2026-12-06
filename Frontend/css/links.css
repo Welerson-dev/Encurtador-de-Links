@@ -2,8 +2,8 @@
 * { box-sizing: border-box; }
 body { margin: 0; }
 main { width: min(920px, 92%); margin: 0 auto 6rem; }
-header { display: flex; align-items: center; gap: .45rem; padding: 1.5rem 0; border-bottom: 1px solid #b9c6b8; font-weight: 750; }
-header span { display: inline-flex; align-items: center; justify-content: center; background: #184e40; color: #cafa96; padding: .35rem .5rem; border-radius: .4rem; line-height: 1; }
+header { padding: 1.5rem 0; border-bottom: 1px solid #b9c6b8; font-weight: 750; }
+header span { background: #184e40; color: #cafa96; padding: .25rem .5rem; border-radius: .4rem; }
 h1 { font-size: clamp(2.4rem, 7vw, 4.5rem); letter-spacing: -.055em; margin: 1em 0 .55em; }
 h2 { margin: 0 0 1.2rem; font-size: 1.3rem; }
 .grade { display: grid; grid-template-columns: 3fr 2fr; gap: 1rem; }
