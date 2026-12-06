@@ -174,14 +174,6 @@ async function atualizarPainel() {
     const dados = await resposta.json();
     if (idRequisicao !== requisicaoAtual) return;
 
-    if (dados && dados.modo === "demo") {
-      renderizarMensagem(
-        painel,
-        dados.mensagem || "Os buckets estarão disponíveis com a HashMap.",
-      );
-      return;
-    }
-
     if (!dados || !Array.isArray(dados.buckets)) {
       throw new Error("Formato de relatório inválido recebido do servidor.");
     }

@@ -5,6 +5,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from urllib.parse import quote
 
+from Backend.estruturas.hashmap import HashMap
 from Backend.logica.links import cadastrar, validar_url
 
 
@@ -88,20 +89,9 @@ def criar_app(tabela):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--demo", action="store_true")
     parser.add_argument("--porta", type=int, default=8000)
     args = parser.parse_args()
-    if args.demo:
-        from Backend.api.demo import ListaDemo
-        tabela = ListaDemo()
-    else:
-        try:
-            from Backend.estruturas.hashmap import HashMap
-        except ModuleNotFoundError as erro:
-            if erro.name not in ("Backend.estruturas", "Backend.estruturas.hashmap"):
-                raise
-            parser.exit(1, "Aguardando a integração da HashMap. Para ver o formulário, use --demo.\n")
-        tabela = HashMap()
+    tabela = HashMap()
     with HTTPServer(("127.0.0.1", args.porta), criar_app(tabela)) as servidor:
         print(f"Abra http://127.0.0.1:{args.porta}")
         servidor.serve_forever()
