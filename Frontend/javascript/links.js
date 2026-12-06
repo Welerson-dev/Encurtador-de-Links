@@ -1,11 +1,17 @@
-const el = id => document.getElementById(id);
+function el(id) {
+  return document.getElementById(id);
+}
 let codigo = "";
 let timer;
+
+function limparAviso() {
+  el("aviso").textContent = "";
+}
 
 function avisar(texto, temporario = true) {
   clearTimeout(timer);
   el("aviso").textContent = texto;
-  if (temporario) timer = setTimeout(() => el("aviso").textContent = "", 2200);
+  if (temporario) timer = setTimeout(limparAviso, 2200);
 }
 
 async function requisitar(metodo, caminho, url) {
@@ -29,17 +35,17 @@ function mostrar(dados) {
 }
 
 function vincular(id, evento, acao) {
-  el(id).addEventListener(evento, async e => {
+  el(id).addEventListener(evento, async function executar(e) {
     e.preventDefault();
     const botoes = document.querySelectorAll(".grade button, #registro button");
-    if (Array.from(botoes).some(b => b.disabled)) return;
-    botoes.forEach(b => b.disabled = true);
+    if (document.querySelector(".grade button:disabled, #registro button:disabled")) return;
+    for (const botao of botoes) botao.disabled = true;
     try {
       await acao();
     } catch (erro) {
       avisar(erro instanceof TypeError ? "Falha de conexão com o servidor." : erro.message, false);
     } finally {
-      botoes.forEach(b => b.disabled = false);
+      for (const botao of botoes) botao.disabled = false;
     }
   });
 }
@@ -49,31 +55,45 @@ function atualizado(mensagem) {
   document.dispatchEvent(new Event("links:alterados"));
 }
 
-vincular("novo", "submit", async () => {
+async function gerarLink() {
   avisar("Gerando link…", false);
   mostrar(await requisitar("POST", "/api/links", el("url").value));
   atualizado("Link gerado.");
-});
-vincular("busca", "submit", async () => {
+}
+
+async function buscarLink() {
   el("registro").hidden = true;
   mostrar(await requisitar("GET", "/api/links/" + encodeURIComponent(el("chave").value.trim())));
   avisar("Link encontrado.");
-});
-vincular("edicao", "submit", async () => {
+}
+
+async function salvarDestino() {
   mostrar(await requisitar("PUT", "/api/links/" + codigo, el("destino").value));
   atualizado("Destino atualizado.");
-});
-vincular("excluir", "click", async () => {
+}
+
+async function excluirLink() {
   if (!confirm("Excluir o link de código " + codigo + "?")) return;
   await requisitar("DELETE", "/api/links/" + codigo);
   codigo = "";
   el("chave").value = "";
   el("registro").hidden = true;
   atualizado("Link excluído.");
-});
-for (const id of ["copiarCodigo", "copiarLink"]) {
-  vincular(id, "click", async () => {
-    await navigator.clipboard.writeText(id === "copiarCodigo" ? codigo : el("curto").href);
-    avisar(id === "copiarCodigo" ? "Código copiado." : "Link copiado.");
-  });
 }
+
+async function copiarCodigo() {
+  await navigator.clipboard.writeText(codigo);
+  avisar("Código copiado.");
+}
+
+async function copiarLink() {
+  await navigator.clipboard.writeText(el("curto").href);
+  avisar("Link copiado.");
+}
+
+vincular("novo", "submit", gerarLink);
+vincular("busca", "submit", buscarLink);
+vincular("edicao", "submit", salvarDestino);
+vincular("excluir", "click", excluirLink);
+vincular("copiarCodigo", "click", copiarCodigo);
+vincular("copiarLink", "click", copiarLink);

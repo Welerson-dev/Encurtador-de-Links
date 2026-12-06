@@ -45,7 +45,7 @@ async function copiarLinkCurto(chave, botao) {
     botao.textContent = "Copiado!";
     clearTimeout(Number(botao.dataset.timerId));
     botao.dataset.timerId = String(
-      setTimeout(() => {
+      setTimeout(function restaurarTexto() {
         botao.textContent = textoOriginal;
       }, 1800),
     );
@@ -82,12 +82,16 @@ function criarNo(no) {
   const botaoEditar = criarElemento("button", "no-acao no-editar", "Editar");
   botaoEditar.type = "button";
   botaoEditar.setAttribute("aria-label", `Editar link ${no.chave}`);
-  botaoEditar.addEventListener("click", () => abrirEdicao(no.chave));
+  botaoEditar.addEventListener("click", function editar() {
+    abrirEdicao(no.chave);
+  });
 
   const botaoCopiar = criarElemento("button", "no-acao no-copiar", "Copiar link");
   botaoCopiar.type = "button";
   botaoCopiar.setAttribute("aria-label", `Copiar link curto de ${no.chave}`);
-  botaoCopiar.addEventListener("click", () => copiarLinkCurto(no.chave, botaoCopiar));
+  botaoCopiar.addEventListener("click", function copiar() {
+    copiarLinkCurto(no.chave, botaoCopiar);
+  });
 
   acoes.append(botaoEditar, botaoCopiar);
   item.append(chave, valor, acoes);
@@ -104,12 +108,9 @@ function criarBucket(bucket) {
   const cabecalho = criarElemento("div", "bucket-topo");
   const titulo = criarElemento("span", "bucket-indice", `Bucket ${bucket.indice}`);
   const quantidade = bucket.nos.length;
-  const textoQtd =
-    quantidade === 0
-      ? "Vazio"
-      : quantidade === 1
-        ? "1 nó"
-        : `${quantidade} nós`;
+  let textoQtd = "Vazio";
+  if (quantidade === 1) textoQtd = "1 nó";
+  if (quantidade > 1) textoQtd = quantidade + " nós";
   const selo = criarElemento("span", "bucket-selo", textoQtd);
   cabecalho.append(titulo, selo);
   cartao.appendChild(cabecalho);
@@ -122,14 +123,14 @@ function criarBucket(bucket) {
   const cadeia = criarElemento("ol", "cadeia-nos");
   cadeia.setAttribute("aria-label", `Cadeia de nós do bucket ${bucket.indice}`);
 
-  bucket.nos.forEach((no, idx) => {
-    cadeia.appendChild(criarNo(no));
-    if (idx < bucket.nos.length - 1) {
+  for (const no of bucket.nos) {
+    if (cadeia.childElementCount > 0) {
       const seta = criarElemento("li", "cadeia-seta", "→");
       seta.setAttribute("aria-hidden", "true");
       cadeia.appendChild(seta);
     }
-  });
+    cadeia.appendChild(criarNo(no));
+  }
 
   cartao.appendChild(cadeia);
   return cartao;
