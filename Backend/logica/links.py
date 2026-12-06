@@ -3,18 +3,27 @@ from urllib.parse import urlsplit
 
 
 def validar_url(valor):
-    if isinstance(valor, str):
-        valor = valor.strip()
-        try:
-            partes = urlsplit(valor)
-            _ = partes.port
-            if (partes.scheme in ("http", "https") and partes.hostname
-                    and not any(c.isspace() or ord(c) < 32 or ord(c) == 127 for c in valor)
-                    and chr(92) not in valor):
-                return valor
-        except ValueError:
-            pass
-    raise ValueError("Informe uma URL completa que comece com http:// ou https://.")
+    mensagem = "Informe uma URL completa que comece com http:// ou https://."
+    if not isinstance(valor, str):
+        raise ValueError(mensagem)
+
+    url = valor.strip()
+    for caractere in url:
+        if caractere.isspace() or ord(caractere) < 32 or ord(caractere) == 127:
+            raise ValueError(mensagem)
+    if "\\" in url:
+        raise ValueError(mensagem)
+
+    try:
+        partes = urlsplit(url)
+        # A leitura da porta valida seu formato e intervalo.
+        _ = partes.port
+    except ValueError:
+        raise ValueError(mensagem) from None
+
+    if partes.scheme not in ("http", "https") or not partes.hostname:
+        raise ValueError(mensagem)
+    return url
 
 
 def cadastrar(tabela, valor):
