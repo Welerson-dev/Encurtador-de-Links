@@ -68,3 +68,7 @@ Uma URL inválida recebe HTTP 400. A busca por um código ausente recebe HTTP 40
 3. **RNF03 — Interação.** Os formulários enviam requisições assíncronas, sinalizam o clique e bloqueiam envios duplicados enquanto aguardam a resposta.
 4. **RNF04 — Usabilidade.** O layout se adapta a telas estreitas e apresenta mensagens em uma região de status acessível.
 5. **RNF05 — Validação.** O servidor valida as URLs recebidas e comunica erros de entrada e registros ausentes.
+
+## Licença e finalidade acadêmica
+
+Este projeto foi desenvolvido para fins acadêmicos na disciplina de Estrutura de Dados da Universidade de Rio Verde (UniRV).
